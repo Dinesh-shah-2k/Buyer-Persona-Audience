@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Persona Audience Builder</title>
+<meta name="claude:search" content="Persona Audience Builder is a one-page website that turns a buyer persona into a recommended Meta ads audience setup for India. Visitors describe the product, age, gender, location, life stage, interests, pain points and motivations, and get a persona card, detailed targeting interests and behaviours, an ad set structure with budget split, lookalike and retargeting audiences, exclusions, messaging hooks, placements and a rough audience size. Styled like an Excel spreadsheet with green headers and gridlines.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1e1e1e);--ink:light-dark(#1f1f1f,#e8e8e8);--grey:light-dark(#5f5f5f,#a8a8a8);--line:light-dark(#d4d4d4,#3a3a3a);--soft:light-dark(#f3f3f3,#262626);--hdr:light-dark(#efefef,#2b2b2b);--g:light-dark(#217346,#3fa36b);--gs:light-dark(#e2efda,#1f3a2a);--warn:light-dark(#fde9e7,#3a1d1b);--wr:#c00000}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Segoe UI",Aptos,Calibri,Arial,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.15}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.scroll{overflow-x:auto}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--g);outline-offset:1px}
+html{scroll-padding-top:60px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:var(--g)}
+nav .wrap{display:flex;align-items:center;gap:20px;min-height:48px;flex-wrap:wrap}
+.logo{font-weight:700;font-size:19px;color:#fff;text-decoration:none;display:flex;gap:8px;align-items:center;margin-inline-end:auto}
+.logo i{width:13px;height:13px;background:#fff;display:inline-block}
+nav a.l{color:#fff;text-decoration:none;font-weight:600;font-size:14px;padding:10px 0}
+nav a.cta{background:#fff;color:#217346;text-decoration:none;font-weight:700;padding:8px 14px}
+@media(max-width:640px){nav a.l{display:none}}
+.top{background:var(--soft);border-bottom:1px solid var(--line)}
+.top .wrap{padding-block:30px}
+.top h1{font-size:clamp(28px,4.5vw,42px)}
+.top h1 span{color:var(--g)}
+.top p{color:var(--grey);max-width:68ch;margin:10px 0 0;font-size:16px}
+</style>
+<nav aria-label="Main"><div class="wrap">
+  <a class="logo" href="#top"><i></i>Persona Audience Builder</a>
+  <a class="l" href="#builder">Builder</a>
+  <a class="l" href="#how">How it works</a>
+  <a class="cta" href="#builder">Build an audience</a>
+</div></nav>
+<section class="top" id="top"><div class="wrap">
+  <h1>Turn a buyer persona into a <span>Meta audience</span>.</h1>
+  <p>Describe who you're selling to. Get the detailed targeting, ad set structure, lookalikes, retargeting, exclusions and messaging hooks to set up in Ads Manager, built for the Indian market.</p>
+</div></section>
+
+<style>
+main{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:28px;padding-block:28px 40px;scroll-margin-top:60px}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}}
+.panel{border:1px solid var(--line);align-self:start}
+.panel h2{font-size:14px;padding:8px 12px;background:var(--hdr);border-bottom:1px solid var(--line);border-top:1px solid var(--line);margin-top:-1px}
+.body{padding:12px}
+.f{display:grid;gap:2px;margin-bottom:10px}
+.f label,.lab{font-size:13px;font-weight:600;color:var(--grey)}
+.f input,.f select,.f textarea{width:100%;min-height:36px;padding:6px 8px;border:1px solid var(--line);background:var(--bg);border-radius:0;font-size:16px}
+.f textarea{min-height:64px;resize:vertical}
+.f input:focus,.f select:focus,.f textarea:focus{border:2px solid var(--g);padding:5px 7px;outline:0}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 10px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 12px}
+.chips label{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);padding:6px 10px;font-size:14px;cursor:pointer;min-height:36px;background:var(--bg)}
+.chips input{accent-color:#217346;width:16px;height:16px;margin:0}
+.chips label:has(input:checked){background:var(--gs);border-color:var(--g)}
+.btn{min-height:38px;padding:6px 14px;border:1px solid var(--line);background:var(--hdr);cursor:pointer;font-weight:600}
+.btn.p{background:var(--g);border-color:var(--g);color:#fff}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+.hint{font-size:13px;color:var(--grey)}
+</style>
+<main class="wrap" id="builder">
+  <section class="panel" aria-label="Persona inputs">
+    <h2>Product</h2>
+    <div class="body">
+      <div class="f"><label for="brand">Brand or product</label><input id="brand" value="Dubai Perfumes long-lasting oud"></div>
+      <div class="two">
+        <div class="f"><label for="cat">Category</label><select id="cat"></select></div>
+        <div class="f"><label for="price">Price (₹)</label><input id="price" type="number" min="0" step="50" value="1299" inputmode="numeric"></div>
+        <div class="f"><label for="goal">Objective</label><select id="goal"><option value="awareness">Awareness</option><option value="traffic">Traffic</option><option value="leads">Leads</option><option value="sales" selected>Sales</option></select></div>
+        <div class="f"><label for="stage">Brand data</label><select id="stage"><option value="new">New: no pixel or customer data</option><option value="data" selected>Has pixel and customers</option></select></div>
+      </div>
+    </div>
+    <h2>Who they are</h2>
+    <div class="body">
+      <div class="two">
+        <div class="f"><label for="amin">Age from</label><input id="amin" type="number" min="13" max="65" value="24" inputmode="numeric"></div>
+        <div class="f"><label for="amax">Age to</label><input id="amax" type="number" min="13" max="65" value="38" inputmode="numeric"></div>
+        <div class="f"><label for="gender">Gender</label><select id="gender"><option value="all">All</option><option value="women">Women</option><option value="men" selected>Men</option></select></div>
+        <div class="f"><label for="life">Life stage</label><select id="life"><option value="student">College student</option><option value="young" selected>Young working professional</option><option value="engaged">Engaged or newly married</option><option value="parent">Parent</option><option value="owner">Business owner</option><option value="senior">40+ established</option></select></div>
+      </div>
+      <div class="f"><label for="loc">Location</label><select id="loc"><option value="t1" selected>Tier 1 metros</option><option value="t2">Tier 2 cities</option><option value="t12">Tier 1 and 2</option><option value="india">All India</option><option value="city">One specific city</option></select></div>
+      <div class="f" id="cityWrap" hidden><label for="city">City</label><input id="city" value="Mumbai"></div>
+      <div class="lab">Languages</div>
+      <div class="chips" id="langs"></div>
+      <div class="lab">Interests</div>
+      <div class="chips" id="ints"></div>
+      <div class="lab">Shopping behaviour</div>
+      <div class="chips" id="shop"></div>
+    </div>
+    <h2>What drives them</h2>
+    <div class="body">
+      <div class="f"><label for="pain">Pain points (one per line)</label><textarea id="pain">Perfume fades before lunch
+Branded scents are too expensive
+Hard to pick a scent online</textarea></div>
+      <div class="f"><label for="motive">Motivations (one per line)</label><textarea id="motive">Smell good all day at the office
+Make a strong first impression
+Gift something premium</textarea></div>
+      <div class="f"><label for="obj">Main objection before buying</label><input id="obj" value="Can't smell it before buying"></div>
+      <div class="btns"><button type="button" class="btn" id="reset">Load sample persona</button></div>
+    </div>
+  </section>
+
+  <style>
+  .out{display:grid;gap:18px;align-content:start}
+  .sec{border:1px solid var(--line)}
+  .sec > h2{font-size:14px;padding:8px 12px;background:var(--hdr);border-bottom:1px solid var(--line)}
+  .sec > .in{padding:12px}
+  .card{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:start;border-left:4px solid var(--g)}
+  .av{width:64px;height:64px;background:var(--g);color:#fff;font-size:28px;font-weight:700;display:grid;place-items:center}
+  .card h3{font-size:24px}
+  .card p{margin:4px 0 0}
+  .facts{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));border-top:1px solid var(--line)}
+  .facts div{padding:8px 12px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);margin:0 -1px -1px 0}
+  .facts b{display:block;font-size:16px}.facts span{font-size:12px;color:var(--grey)}
+  table{border-collapse:collapse;width:100%;font-size:14px}
+  th,td{border:1px solid var(--line);padding:7px 10px;text-align:start;vertical-align:top}
+  thead th{background:var(--hdr);font-weight:600}
+  td.n{font-weight:700;white-space:nowrap}
+  td.pc{font-variant-numeric:tabular-nums;text-align:end;font-weight:700;background:var(--gs);white-space:nowrap}
+  tbody tr:hover td{background:light-dark(#f5faf2,#243329)}
+  .tg{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0}
+  .tg > div{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:10px 12px;margin:0 -1px -1px 0}
+  .tg h3{font-size:13px;color:var(--grey);margin-bottom:6px}
+  .tag{display:inline-block;border:1px solid var(--g);background:var(--gs);padding:3px 8px;margin:0 6px 6px 0;font-size:13px}
+  .size{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+  .size div{padding:10px 12px;border-right:1px solid var(--line);margin-right:-1px}
+  .size b{display:block;font-size:22px;color:var(--g);font-variant-numeric:tabular-nums}
+  .size span{font-size:12px;color:var(--grey)}
+  ul.l{margin:0;padding-left:20px}ul.l li{margin-bottom:4px}
+  .notes{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+  .notes li{padding:8px 12px;background:var(--soft);border-left:4px solid var(--line);font-size:14px}
+  .notes li.w{background:var(--warn);border-color:var(--wr)}
+  @media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding:6px 0;border-bottom:1px solid var(--line)}.stack td{border:0;padding:3px 10px}.stack td::before{content:attr(data-l)': ';font-weight:600;color:var(--grey)}td.pc{text-align:start}}
+  </style>
+  <section class="out" aria-live="polite">
+    <div class="sec"><h2>Buyer persona</h2><div class="in card" id="card"></div><div class="facts" id="facts"></div></div>
+    <div class="sec"><h2>Recommended ad set structure</h2><div class="scroll"><table class="stack" id="sets"></table></div></div>
+    <div class="sec"><h2>Detailed targeting for prospecting</h2><div class="tg" id="tg"></div><div class="in hint">Interest and behaviour names follow Meta's detailed targeting. Search each one in Ads Manager to confirm it's available, since Meta renames and removes options.</div></div>
+    <div class="sec"><h2>Rough audience size</h2><div class="size" id="size"></div><div class="in hint">A rough estimate from Meta's user base in India, age, gender, location and how niche the interests are. Ads Manager's own estimate is the one to trust.</div></div>
+    <div class="sec"><h2>Messaging hooks for this persona</h2><div class="scroll"><table class="stack" id="hooks"></table></div></div>
+    <div class="sec"><h2>Placements and formats</h2><div class="in" id="place"></div></div>
+    <div class="sec"><h2>Exclusions and checks</h2><div class="in"><ul class="notes" id="notes"></ul></div></div>
+    <div class="btns"><button type="button" class="btn p" id="copy">Copy audience plan</button><span class="hint" id="copied" role="status"></span></div>
+  </section>
+</main>
+
+<style>
+.band{border-top:1px solid var(--line);padding:32px 0 36px;scroll-margin-top:60px}
+.band h2{font-size:clamp(24px,3.5vw,30px);margin-bottom:8px}
+.band > .wrap > p{color:var(--grey);max-width:66ch;margin:0 0 20px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.step{border:1px solid var(--line);margin:0 -1px -1px 0;padding:14px 16px}
+.step b{color:var(--g);font-size:26px;display:block}
+.step h3{font-size:17px;margin:4px 0}
+.step p{margin:0;color:var(--grey);font-size:14px}
+footer{border-top:3px solid var(--g);padding:20px 0 36px;font-size:14px;color:var(--grey)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px}
+</style>
+<section class="band" id="how"><div class="wrap">
+  <h2>How it works</h2>
+  <p>The builder turns persona details into the four kinds of audience a performance marketer actually sets up in Ads Manager.</p>
+  <div class="steps">
+    <div class="step"><b>1</b><h3>Cold: interests</h3><p>Category, interests and life stage map to Meta interests, behaviours and demographics for a focused prospecting ad set.</p></div>
+    <div class="step"><b>2</b><h3>Cold: broad</h3><p>An Advantage+ audience uses your persona as a suggestion and lets Meta find buyers, often the cheapest option once the pixel has data.</p></div>
+    <div class="step"><b>3</b><h3>Lookalikes</h3><p>With 100 or more buyers or engagers, a 1–3% lookalike finds new people who behave like your best customers.</p></div>
+    <div class="step"><b>4</b><h3>Warm: retargeting</h3><p>Video viewers, engagers, website visitors and cart abandoners get the persona's objection answered, with buyers excluded.</p></div>
+  </div>
+</div></section>
+<footer><div class="wrap"><span>Persona Audience Builder: a performance marketing portfolio project for the Indian market.</span><span>Recommendations only. Not affiliated with Meta.</span></div></footer>
+
+<script>
+{
+const CAT={
+ fragrance:{n:'Fragrance and perfume',int:['Perfume','Fragrances','Cosmetics','Luxury goods'],beh:['Engaged shoppers'],place:'Reels with a "smell test" reaction, Stories with a poll on scent notes'},
+ fashion:{n:'Fashion and apparel',int:['Fashion','Clothing','Shopping and fashion','Online shopping'],beh:['Engaged shoppers'],place:'Reels try-on videos, carousel of looks, catalogue ads'},
+ beauty:{n:'Beauty and skincare',int:['Beauty','Skin care','Cosmetics','Make-up'],beh:['Engaged shoppers'],place:'Reels with before and after routines, UGC reviews in Stories'},
+ food:{n:'Food and beverage D2C',int:['Food','Snack foods','Healthy diet','Online food ordering'],beh:['Engaged shoppers'],place:'Reels with recipe or taste test, Stories with a discount sticker'},
+ fitness:{n:'Health and fitness',int:['Physical fitness','Gym','Nutrition','Yoga'],beh:['Engaged shoppers'],place:'Reels with transformation stories, carousel of benefits'},
+ electronics:{n:'Electronics and gadgets',int:['Consumer electronics','Smartphones','Gadgets','Headphones'],beh:['Technology early adopters','Engaged shoppers'],place:'Reels unboxing and feature demos, carousel of specs'},
+ edu:{n:'Education and courses',int:['Online learning','Higher education','Career development','Digital marketing'],beh:[],place:'Reels with a student testimonial, lead form ads in Feed'},
+ finance:{n:'Finance and fintech',int:['Personal finance','Investment','Stock market','Mutual funds'],beh:[],place:'Feed explainers, Reels with simple money tips, lead form ads'},
+ travel:{n:'Travel and hospitality',int:['Travel','Vacations','Hotels','Adventure travel'],beh:['Frequent travellers','Frequent international travellers'],place:'Reels with destination footage, carousel of packages'},
+ home:{n:'Home and decor',int:['Interior design','Home décor','Furniture','Home improvement'],beh:['Engaged shoppers'],place:'Reels with room makeovers, collection ads'},
+ gaming:{n:'Gaming and apps',int:['Video games','Mobile games','Esports','Gaming'],beh:['Console gamers'],place:'Reels with gameplay clips, playable ads, Audience Network test'},
+ gifting:{n:'Gifting and hampers',int:['Gifts','Online shopping','Luxury goods','Party planning'],beh:['Engaged shoppers'],place:'Reels with unboxing, carousel of hampers, timed to festivals'}
+};
+const INT={fitness:['Physical fitness','Gym'],travel:['Travel'],cooking:['Cooking'],gaming:['Video games'],cricket:['Cricket','Indian Premier League'],bollywood:['Bollywood'],tech:['Technology'],parenting:['Parenting'],investing:['Investment'],pets:['Pets'],decor:['Interior design'],music:['Music','Concerts'],sustain:['Sustainability'],luxury:['Luxury goods'],books:['Books'],startups:['Entrepreneurship'],fashion:['Fashion'],cars:['Cars']};
+const INTL={fitness:'Fitness',travel:'Travel',cooking:'Cooking',gaming:'Gaming',cricket:'Cricket',bollywood:'Bollywood',tech:'Tech',parenting:'Parenting',investing:'Investing',pets:'Pets',decor:'Home decor',music:'Music',sustain:'Sustainability',luxury:'Luxury',books:'Books',startups:'Startups',fashion:'Fashion',cars:'Cars'};
+const SHOP={online:'Shops online often',premium:'Buys premium brands',deals:'Looks for deals',mobile:'Mobile-first',iphone:'iPhone user'};
+const LANG=['English','Hindi','Marathi','Tamil','Telugu','Bengali','Kannada','Gujarati'];
+const LIFE={student:{n:'College student',demo:['Education: in college']},young:{n:'Young working professional',demo:['Employers or job industries (optional)','Away from hometown']},engaged:{n:'Engaged or newly married',demo:['Life events: newly engaged (6 months)','Life events: newlywed (6 months)']},parent:{n:'Parent',demo:['Parents (all)','Parents with toddlers or with teenagers']},owner:{n:'Business owner',demo:['Small business owners','Business page admins']},senior:{n:'40+ established',demo:['Homeowners (if available)','Parents with teenagers']}};
+const LOCS={t1:{n:'Tier 1 metros',d:'Mumbai, Delhi NCR, Bengaluru, Hyderabad, Chennai, Kolkata, Pune, Ahmedabad',u:110},t2:{n:'Tier 2 cities',d:'Jaipur, Lucknow, Indore, Chandigarh, Kochi, Nagpur, Surat, Coimbatore and similar',u:90},t12:{n:'Tier 1 and 2',d:'Top 8 metros plus about 30 tier 2 cities',u:200},india:{n:'All India',d:'India',u:430},city:{n:'One city',d:'',u:20}};
+const NAMES={men:['Arjun','Rohan','Karan','Aditya'],women:['Riya','Priya','Ananya','Sneha'],all:['Aarav','Riya','Kabir','Ananya']};
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const n0=v=>Math.round(v).toLocaleString('en-IN');
+const lines=i=>$(i).value.split('\n').map(s=>s.trim()).filter(Boolean);
+const chk=(id,list,on)=>$(id).innerHTML=Object.entries(list).map(([k,v])=>`<label><input type="checkbox" value="${k}" ${on.includes(k)?'checked':''}> ${esc(v)}</label>`).join('');
+const picked=id=>[...$(id).querySelectorAll('input:checked')].map(e=>e.value);
+
+$('cat').innerHTML=Object.entries(CAT).map(([k,v])=>`<option value="${k}">${v.n}</option>`).join('');
+function sample(){
+ $('cat').value='fragrance';
+ chk('langs',Object.fromEntries(LANG.map(l=>[l,l])),['English','Hindi']);
+ chk('ints',INTL,['fitness','luxury','fashion','cricket']);
+ chk('shop',SHOP,['online','premium','mobile']);
+}
+sample();
+
+function run(){
+ const c=CAT[$('cat').value],g=$('gender').value,life=LIFE[$('life').value],loc=$('loc').value,L=LOCS[loc];
+ $('cityWrap').hidden=loc!=='city';
+ let amin=Math.max(13,+$('amin').value||18),amax=Math.min(65,Math.max(amin,+$('amax').value||amin));
+ const ints=picked('ints'),shop=picked('shop'),langs=picked('langs'),pains=lines('pain'),mot=lines('motive'),objn=$('obj').value.trim();
+ const goal=$('goal').value,data=$('stage').value==='data',price=+$('price').value||0,brand=$('brand').value.trim()||'your product';
+ const where=loc==='city'?($('city').value.trim()||'your city'):L.n;
+ const mid=Math.round((amin+amax)/2),nm=NAMES[g][Math.abs(mid+ints.length)%4];
+
+ $('card').innerHTML=`<div class="av">${esc(nm[0])}</div><div><h3>${esc(nm)}, ${mid}, ${esc(where)}</h3><p>${esc(life.n)} who cares about ${esc(ints.map(k=>INTL[k].toLowerCase()).slice(0,3).join(', ')||'quality')}. Considering ${esc(brand)} at ₹${n0(price)}.</p><p class="hint">Sample persona name, generated from your inputs.</p></div>`;
+ const facts=[['Age',amin+'–'+amax],['Gender',g==='all'?'All':g==='women'?'Women':'Men'],['Location',where],['Languages',langs.join(', ')||'Any'],['Biggest pain',pains[0]||'—'],['Top motivation',mot[0]||'—'],['Objection',objn||'—'],['Shops',shop.map(s=>SHOP[s]).join(', ')||'—']];
+ $('facts').innerHTML=facts.map(([l,v])=>`<div><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join('');
+
+ const intList=[...new Set([...c.int,...ints.flatMap(k=>INT[k])])].slice(0,10);
+ const beh=[...new Set([...c.beh,...(shop.includes('online')||shop.includes('premium')?['Engaged shoppers']:[]),...(shop.includes('iphone')?['Mobile device users: iOS']:[]),...(ints.includes('travel')?['Frequent travellers']:[])])];
+ $('tg').innerHTML=[['Interests',intList],['Behaviours',beh.length?beh:['None needed']],['Demographics',life.demo],['Location and language',[L.n+(loc==='city'?': '+where+' (+15 km)':''),...(loc!=='city'&&L.d?[L.d]:[]),...(langs.length&&!(langs.length===1&&langs[0]==='English')?langs.map(l=>'Language: '+l):['Language: leave open'])]]].map(([h,t])=>`<div><h3>${h}</h3>${t.map(x=>`<span class="tag">${esc(x)}</span>`).join('')}</div>`).join('');
+
+ const age=`${amin}–${amax}${amax>=65?'+':''}`,gtxt=g==='all'?'all genders':g;
+ const S=[];
+ const warmOk=goal!=='awareness';
+ const cold1=data?30:45,cold2=data?30:35,lal=data?20:0,warm=warmOk?(100-cold1-cold2-lal):0;
+ S.push(['Prospecting: persona interests',`${age}, ${gtxt}, ${where}. Interests stacked as "OR".`,intList.slice(0,6).join(', ')+(beh.length?'; behaviour: '+beh[0]:''),cold1+(warmOk?0:warm)]);
+ S.push(['Prospecting: Advantage+ broad',`Advantage+ audience with age ${age} and the persona as audience suggestions.`,data?'Let the pixel find buyers; give it 7 days before judging.':'Still worth testing; works better once the pixel has 50+ conversions.',cold2]);
+ if(data)S.push(['Lookalike: best customers','1% lookalike of purchasers (180 days), then 1–3% once it works.','Seed: purchase event or customer list of 100+ people. Narrow to '+where+'.',lal]);
+ else S.push(['Lookalike (later)','Build once you have 100+ purchasers or 1,000+ engagers.','Seed: Instagram engagers 90 days, or video viewers 50%.',0]);
+ if(warmOk)S.push(['Retargeting: warm audience',goal==='sales'?'Website visitors 30 days, add to cart 14 days, Instagram engagers 60 days, video viewers 50% 30 days.':'Instagram and Facebook engagers 60 days, video viewers 50% 30 days, website visitors 30 days.','Exclude purchasers (or leads) from the last 30–60 days. Answer the objection: "'+(objn||'why trust us')+'".',warm]);
+ $('sets').innerHTML='<thead><tr><th>Ad set</th><th>Audience</th><th>Setup notes</th><th>Budget share</th></tr></thead><tbody>'+S.map(r=>`<tr><td class="n" data-l="Ad set">${esc(r[0])}</td><td data-l="Audience">${esc(r[1])}</td><td data-l="Setup">${esc(r[2])}</td><td class="pc" data-l="Budget">${r[3]}%</td></tr>`).join('')+'</tbody>';
+
+ const ageShare=Math.max(.03,Math.min(1,(Math.min(amax,55)-Math.max(amin,18)+1)/38))*(amin<18?1.05:1),gShare=g==='all'?1:g==='women'?.33:.67;
+ const base=L.u*1e6*ageShare*gShare,niche=Math.max(.12,.5-intList.length*.025-(beh.length?.08:0));
+ const lo=base*niche*.7,hi=base*niche*1.3;
+ $('size').innerHTML=[['People in age, gender and location',n0(base)],['With persona interests (low)',n0(lo)],['With persona interests (high)',n0(hi)],['Verdict',hi<5e5?'Narrow':lo>3e7?'Very broad':'Healthy']].map(([l,v])=>`<div><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join('');
+
+ const H=[];
+ pains.slice(0,3).forEach(p=>H.push(['Pain point',`"${p}"? ${brand} fixes that.`,'Cold: interests and broad']));
+ mot.slice(0,3).forEach(m=>H.push(['Motivation',`${m}, with ${brand}.`,'Cold and lookalike']));
+ if(objn)H.push(['Objection',`Worried that you "${objn.toLowerCase()}"? Here's how we solve it: reviews, guarantee or sample.`,'Retargeting']);
+ if(price>0)H.push(['Price',price>=1500?`Premium quality for ₹${n0(price)}, less than you'd pay for the big brands.`:`Just ₹${n0(price)}. Small price, big difference.`,'Retargeting and cart abandoners']);
+ $('hooks').innerHTML='<thead><tr><th>Angle</th><th>Hook to test</th><th>Best for</th></tr></thead><tbody>'+H.map(r=>`<tr><td class="n" data-l="Angle">${esc(r[0])}</td><td data-l="Hook">${esc(r[1])}</td><td data-l="Best for">${esc(r[2])}</td></tr>`).join('')+'</tbody>';
+
+ const young=mid<30,older=mid>=40;
+ const pl=[young?'Instagram Reels and Stories first: under-30s spend most of their time there.':older?'Facebook Feed and Facebook Reels carry more weight for 40+ audiences; keep Instagram on too.':'Advantage+ placements, with vertical 9:16 creative for Reels and Stories plus a 4:5 version for Feed.',`Category idea: ${c.place}.`,shop.includes('mobile')?'Mobile-first: keep text large, put the hook in the first 2 seconds, and use a fast-loading landing page.':'Check the landing page on mobile anyway; most Indian traffic is mobile.',langs.some(l=>l!=='English')?`Make at least one creative in ${langs.find(l=>l!=='English')}, since regional-language ads often get a cheaper CPM and higher engagement.`:'Test a Hinglish version against English. It often feels more native.'];
+ $('place').innerHTML='<ul class="l">'+pl.map(x=>`<li>${esc(x)}</li>`).join('')+'</ul>';
+
+ const N=[];
+ N.push('Exclude recent purchasers (or leads) from all prospecting ad sets, using a custom audience. Meta has removed most detailed targeting exclusions, so exclusions now come from custom audiences.');
+ N.push('Exclude your retargeting audiences from prospecting ad sets, so cold and warm ad sets don\'t compete in the same auction.');
+ if(amin<18)N.push({w:1,t:'Your age range includes under-18s. Meta only allows age and location targeting for teens, and blocks categories like alcohol, finance and weight loss for them.'});
+ if(['finance'].includes($('cat').value))N.push({w:1,t:'Credit, loans and insurance ads may fall under a Special Ad Category, where age, gender and many detailed targeting options are locked. Plan for broad targeting.'});
+ if(hi<5e5)N.push({w:1,t:'The audience looks narrow. Remove a few interests, widen the age range or add locations, or delivery will be expensive.'});
+ N.push('Income targeting isn\'t available in India. For a premium persona, use proxies: luxury and premium-brand interests, iOS device users, Tier 1 cities, and "Engaged shoppers".');
+ if(!data)N.push('Install the Meta pixel and Conversions API before launch, so that your retargeting and lookalike audiences start filling from day one.');
+ $('notes').innerHTML=N.map(x=>typeof x==='string'?`<li>${esc(x)}</li>`:`<li class="w">${esc(x.t)}</li>`).join('');
+
+ window._plan=[`Audience plan: ${brand} (${c.n}), ${goal} objective`,`Persona: ${nm}, ${mid}, ${where}, ${life.n}`,`Age ${age}, ${gtxt}, languages: ${langs.join(', ')||'any'}`,'',`Interests: ${intList.join(', ')}`,`Behaviours: ${beh.join(', ')||'none'}`,`Demographics: ${life.demo.join(', ')}`,'','Ad sets:',...S.map(r=>`- ${r[0]} (${r[3]}%): ${r[1]} ${r[2]}`),'','Hooks:',...H.map(r=>`- ${r[0]}: ${r[1]}`)].join('\n');
+}
+
+document.addEventListener('input',run);document.addEventListener('change',run);
+$('reset').addEventListener('click',()=>{$('brand').value='Dubai Perfumes long-lasting oud';$('price').value=1299;$('goal').value='sales';$('stage').value='data';$('amin').value=24;$('amax').value=38;$('gender').value='men';$('life').value='young';$('loc').value='t1';$('pain').value='Perfume fades before lunch\nBranded scents are too expensive\nHard to pick a scent online';$('motive').value='Smell good all day at the office\nMake a strong first impression\nGift something premium';$('obj').value="Can't smell it before buying";sample();run()});
+$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(window._plan||'');$('copied').textContent='Copied'}catch{$('copied').textContent='Copy failed'}setTimeout(()=>$('copied').textContent='',2500)});
+run();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
